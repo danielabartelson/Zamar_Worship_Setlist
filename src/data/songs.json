@@ -1494,49 +1494,31 @@
     "tempo": "fast",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "[G]Where the spirit of the Lord is, There is"
       },
       {
-        "text": "[C]freedom"
+        "text": "[C]freedom (2x)"
       },
       {
-        "text": "(2x)"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[G]There is peace...[C]There is love...[G]There is joy"
+        "text": "[G]There is peace...There is [C]love...There is [G]joy"
       },
       {
         "text": ""
       },
       {
-        "text": "[D]It is for [Em]freedom you set us [C]free"
+        "text": "Pre-Chorus"
       },
       {
-        "text": "(2x)"
+        "text": "[D]It is for [Em]freedom you set us [C]free (2x)"
       },
       {
-        "text": ""
+        "text": "Chorus"
       },
       {
-        "text": "[G]I'm free, [C]I'm free, [Em]I'm free, [C]I'm free"
-      },
-      {
-        "text": "(4x)"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[G]we will walk in your freedom, walk in your"
-      },
-      {
-        "text": "[C]liberty"
-      },
-      {
-        "text": "(2x)"
+        "text": "I'm [G]free, I'm [C]free, I'm [Em]free, I'm [C]free (4x)"
       },
       {
         "text": ""
@@ -1545,10 +1527,7 @@
         "text": "We will walk in your freedom....."
       },
       {
-        "text": "[C]We will dance in your liberty......"
-      },
-      {
-        "text": "I'm free......"
+        "text": "We will dance in your liberty......"
       }
     ]
   },
