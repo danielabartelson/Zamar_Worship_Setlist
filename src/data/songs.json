@@ -3700,34 +3700,37 @@
     "tempo": "slow",
     "lines": [
       {
-        "text": "[A]Beautiful Lord wonderful [E]savior"
+        "text": "Verse"
       },
       {
-        "text": "[D]I know for sure  all of my days are held in your [Bm7]hand[F#m7]"
+        "text": "[A]Beautiful Lord [E]wonderful savior"
       },
       {
-        "text": "[B]Crafted into your  [Bm7]per - fect  [E]plan"
+        "text": "[D]I know for sure [Bm7]all of my days are [F#m]held in your hand"
       },
       {
-        "text": ""
-      },
-      {
-        "text": "[A]You gently call me into your [E]presence"
-      },
-      {
-        "text": "[D]Guiding me by your Holy  [Bm7]Spirit teach me dear [F#m7]Lord"
-      },
-      {
-        "text": "[B]To live all of my life through your [Bm7]eyes[E]"
+        "text": "[B]Crafted into your [Bm7]perfect  [E]plan"
       },
       {
         "text": ""
       },
       {
-        "text": "[F#m]I'm captured by your holy [E]calling"
+        "text": "[A]You gently call me [E]into your presence"
       },
       {
-        "text": "[A]set me apart I know [D]you're drawing me to [A]yourself[F#m]"
+        "text": "[D]Guiding me by [Bm7]your Holy Spirit [F#m]teach me dear Lord"
+      },
+      {
+        "text": "To [B]live all of my life [Bm7]through your [E]eyes"
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "[F#m]I'm captured by your [E]holy calling"
+      },
+      {
+        "text": "[A]set me apart I [D]know you're [A]drawing [F#m]me to yourself"
       },
       {
         "text": "[B]lead me Lord I [Bm7]pray[E]"
@@ -3736,16 +3739,19 @@
         "text": ""
       },
       {
+        "text": "Chorus"
+      },
+      {
         "text": "[A]take me [E]mold me [Bm7]use me [F#m]fill me"
       },
       {
-        "text": "[G]I give my life to the [D]Pot-ter's hand[Bm7] [Esus][E]"
+        "text": "I [G]give my life [D]to the Potter's [Bm7]hand [Esus][E]"
       },
       {
-        "text": "[A]Call me [E]guide me  [Bm7]lead  me walk  beside     [F#m7]me"
+        "text": "[A]Call me [E]guide me  [Bm7]lead  me walk  [F#m]beside me"
       },
       {
-        "text": "[G]I give my life to the [D]Pot-ter's hand[Bm7] [Esus][E]"
+        "text": "I [G]give my life [D]to the Potter's [Bm7]hand [Esus][E]"
       }
     ]
   },
