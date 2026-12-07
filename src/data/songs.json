@@ -2834,25 +2834,28 @@
     "tempo": "fast",
     "lines": [
       {
-        "text": "[Em7]What can wash away my sin? [CMaj7]Nothing but the [Am7]Blood of [B7]Je-[Em7]sus"
+        "text": "Verse"
+      },
+      {
+        "text": "[Em7]What can wash away my sin? [CMaj7]Nothing but the [Am7]Blood of [B7]Je[Em7]sus"
+      },
+      {
+        "text": "[Em7]What can make me whole again? [CMaj7]Nothing but the [Am7]Blood of [B7]Je[Em7]sus"
       },
       {
         "text": ""
       },
       {
-        "text": "[Em7]What can make me whole again? [CMaj7]Nothing but the [Am7]Blood of [B7]Je-[Em7]sus"
+        "text": "Chorus"
+      },
+      {
+        "text": "[Am7]Oh precious [Bm7]is the flow [CMaj7]that makes me [Bm7]white as snow"
       },
       {
         "text": ""
       },
       {
-        "text": "[Am7]Oh [Bm7]precious is the [CMaj7]flow that makes me [Bm7]white as snow"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[Am7]No other [Bm7]fount I know [CMaj7]nothing but the [Am7]Blood of [B7]Je-[Em7]sus"
+        "text": "[Am7]No other [Bm7]fount I know [CMaj7]nothing but the [Am7]Blood of [B7]Je[Em7]sus"
       },
       {
         "text": ""
