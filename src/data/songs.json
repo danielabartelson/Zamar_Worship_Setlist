@@ -2314,46 +2314,52 @@
     "tempo": "slow",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "[D]Hear these praises from a grateful heart"
       },
       {
         "text": "[Gmaj7]Each time I think of you the praises start"
       },
       {
-        "text": "[A]Love you so [A]much, Je- sus"
+        "text": "Love you [A]so much, [A]Jesus"
       },
       {
-        "text": "[G]Love you so [D]much"
+        "text": "Love you [G]so [D]much"
       },
       {
         "text": "[D]Lord I love you my soul sings"
       },
       {
-        "text": "[Gmaj7]In your presence carried on you wings"
+        "text": "[Gmaj7]Here In your presence carried on you’re wings"
+      },
+      {
+        "text": "Love you [A]so much, [A]Jesus love you [G]so [D]much"
       },
       {
         "text": ""
       },
       {
-        "text": "[A]Love you so [A]much, Je- sus [G]love you so [D]much"
+        "text": "Chorus"
       },
       {
-        "text": "[D/C#] [Bm]How my soul longs for you[F#m7]"
+        "text": "[D/C#]How my [Bm]soul longs for [F#m7]you"
       },
       {
-        "text": "[G]Longs to worship you [D]forever"
+        "text": "Longs to [G]worship you [D]forever"
       },
       {
-        "text": "[G]in your pow-er and ma [F#7sus]jes [F#m7]- [Bm7]sty"
+        "text": "in your [G]power and ma[F#7sus]jes [F#m7]sty [Bm7]"
       },
       {
-        "text": "[Bm]Lift my hands lift my heart[F#m7]"
+        "text": "Lift my [Bm]hands lift my [F#m7]heart"
       },
       {
-        "text": "[G]Lift my voice towards the [D]heavens"
+        "text": "Lift my [G]voice towards the [D]heavens"
       },
       {
-        "text": "[G]For you are my sun [F#7sus]and [F#m7]shield[Bm7][Em7/A]"
+        "text": "For [G]you are my [F#7sus]sun [F#m7]and [Bm7]shield[Em7/A]"
       }
     ]
   },
