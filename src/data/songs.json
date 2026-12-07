@@ -1512,49 +1512,31 @@
     "tempo": "fast",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "[G]Where the spirit of the Lord is, There is"
       },
       {
-        "text": "[C]freedom"
+        "text": "[C]freedom (2x)"
       },
       {
-        "text": "(2x)"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[G]There is peace...[C]There is love...[G]There is joy"
+        "text": "[G]There is peace...There is [C]love...There is [G]joy"
       },
       {
         "text": ""
       },
       {
-        "text": "[D]It is for [Em]freedom you set us [C]free"
+        "text": "Pre-Chorus"
       },
       {
-        "text": "(2x)"
+        "text": "[D]It is for [Em]freedom you set us [C]free (2x)"
       },
       {
-        "text": ""
+        "text": "Chorus"
       },
       {
-        "text": "[G]I'm free, [C]I'm free, [Em]I'm free, [C]I'm free"
-      },
-      {
-        "text": "(4x)"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[G]we will walk in your freedom, walk in your"
-      },
-      {
-        "text": "[C]liberty"
-      },
-      {
-        "text": "(2x)"
+        "text": "I'm [G]free, I'm [C]free, I'm [Em]free, I'm [C]free (4x)"
       },
       {
         "text": ""
@@ -1563,10 +1545,7 @@
         "text": "We will walk in your freedom....."
       },
       {
-        "text": "[C]We will dance in your liberty......"
-      },
-      {
-        "text": "I'm free......"
+        "text": "We will dance in your liberty......"
       }
     ]
   },
@@ -2262,55 +2241,34 @@
     "tempo": "slow",
     "lines": [
       {
-        "text": "[G]Let the [D7]rain of your [Em]presence fall [G7]on me"
+        "text": "Verse"
+      },
+      {
+        "text": "Let the [G]rain of your [D]presence fall on [Em]me [G7]"
+      },
+      {
+        "text": "Every [C]day that I [G]live, with [Am7]every breath I [D]breathe"
+      },
+      {
+        "text": "Let the [G]rain of your [D]presence fall on [Em]me [G]"
+      },
+      {
+        "text": "Every [C]where that I [G]go Lord, [Am]let your presence [D]flow, rain on [C]me [G]"
       },
       {
         "text": ""
       },
       {
-        "text": "[C]Every day that [G]I live, with [Am7]every breath I [D]breathe"
+        "text": "Chorus"
       },
       {
-        "text": ""
+        "text": "Love [D]divine, joy [C]unspeaka[G]ble, [D]Overflowing in my [G]soul"
       },
       {
-        "text": "[G]Let the [D]rain of your presence fall [Em]on [G]me"
+        "text": "This heart of [C]mine[D] is [Bm]refreshed and at [Em]rest"
       },
       {
-        "text": ""
-      },
-      {
-        "text": "[C]Every where [G]that I go"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[Am]Lord, let your [D]presence flow, [C]rain on [G]me"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[D]Love divine, [C]joy [G]unspeakable, [D]Overflowing in my [G]soul"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[C]This [D]heart of [Bm]mine is refreshed and at [Em]rest"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[Am7]In your presence"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[C]In your presence, [D7]rain on [G]me"
+        "text": "In your [Am7]presence, In your [C]presence, [D7]rain on [G]me"
       }
     ]
   },
@@ -3742,34 +3700,37 @@
     "tempo": "slow",
     "lines": [
       {
-        "text": "[A]Beautiful Lord wonderful [E]savior"
+        "text": "Verse"
       },
       {
-        "text": "[D]I know for sure  all of my days are held in your [Bm7]hand[F#m7]"
+        "text": "[A]Beautiful Lord [E]wonderful savior"
       },
       {
-        "text": "[B]Crafted into your  [Bm7]per - fect  [E]plan"
+        "text": "[D]I know for sure [Bm7]all of my days are [F#m]held in your hand"
       },
       {
-        "text": ""
-      },
-      {
-        "text": "[A]You gently call me into your [E]presence"
-      },
-      {
-        "text": "[D]Guiding me by your Holy  [Bm7]Spirit teach me dear [F#m7]Lord"
-      },
-      {
-        "text": "[B]To live all of my life through your [Bm7]eyes[E]"
+        "text": "[B]Crafted into your [Bm7]perfect  [E]plan"
       },
       {
         "text": ""
       },
       {
-        "text": "[F#m]I'm captured by your holy [E]calling"
+        "text": "[A]You gently call me [E]into your presence"
       },
       {
-        "text": "[A]set me apart I know [D]you're drawing me to [A]yourself[F#m]"
+        "text": "[D]Guiding me by [Bm7]your Holy Spirit [F#m]teach me dear Lord"
+      },
+      {
+        "text": "To [B]live all of my life [Bm7]through your [E]eyes"
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "[F#m]I'm captured by your [E]holy calling"
+      },
+      {
+        "text": "[A]set me apart I [D]know you're [A]drawing [F#m]me to yourself"
       },
       {
         "text": "[B]lead me Lord I [Bm7]pray[E]"
@@ -3778,16 +3739,19 @@
         "text": ""
       },
       {
+        "text": "Chorus"
+      },
+      {
         "text": "[A]take me [E]mold me [Bm7]use me [F#m]fill me"
       },
       {
-        "text": "[G]I give my life to the [D]Pot-ter's hand[Bm7] [Esus][E]"
+        "text": "I [G]give my life [D]to the Potter's [Bm7]hand [Esus][E]"
       },
       {
-        "text": "[A]Call me [E]guide me  [Bm7]lead  me walk  beside     [F#m7]me"
+        "text": "[A]Call me [E]guide me  [Bm7]lead  me walk  [F#m]beside me"
       },
       {
-        "text": "[G]I give my life to the [D]Pot-ter's hand[Bm7] [Esus][E]"
+        "text": "I [G]give my life [D]to the Potter's [Bm7]hand [Esus][E]"
       }
     ]
   },
@@ -6262,13 +6226,13 @@
         "text": "Chorus"
       },
       {
-        "text": "The darkest [D]night, You can [E/G#]light it [F#m]up,"
+        "text": "The darkest [D]night, You can [E]light it [F#m]up,"
       },
       {
         "text": "You can [E/G#]light it [A]up, oh God of [E]revival"
       },
       {
-        "text": "Let [A/C#]hope [D]arise, Death is [E]over - [F#m]come, You've already won, oh God of [E]revival"
+        "text": "Let [A/C#]hope [D]arise, Death is [E]over - [F#m]come, You've [E/G#]already [A]won, oh God of [E]revival"
       },
       {
         "text": ""
@@ -6445,7 +6409,40 @@
     "tempo": "slow",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
+        "text": "[Bm]Breathe on [A]me, [E]Breathe on [F#m7]me, [D]Holy Ghost [A]Power [B7]Breathe on [Esus]me"
+      },
+      {
+        "text": "[A]Yesterdays [D]gone [C#7]today I’m in [F#m7]need"
+      },
+      {
+        "text": "[D]Holy Ghost [A]power [Bm]breathe [E]on [A]me"
+      },
+      {
         "text": ""
+      },
+      {
+        "text": "Rain on me, Rain on me, Holy Ghost shower rain on me"
+      },
+      {
+        "text": "Yesterdays gone today I’m in need"
+      },
+      {
+        "text": "Holy Ghost shower rain on me"
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "Burn in me, burn in me, Holy Ghost fire burn in me"
+      },
+      {
+        "text": "Yesterdays gone today I’m in need"
+      },
+      {
+        "text": "Holy Ghost fire burn in me"
       }
     ]
   },
@@ -6483,6 +6480,16 @@
     "id": "magnify-jesus",
     "title": "Magnify Jesus",
     "tempo": "fast",
+    "lines": [
+      {
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "i-m-forever-grateful",
+    "title": "I’m forever grateful",
+    "tempo": "slow",
     "lines": [
       {
         "text": ""
