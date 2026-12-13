@@ -3815,76 +3815,67 @@
     "tempo": "fast",
     "lines": [
       {
-        "text": "[G]Great is our faithfulness"
+        "text": "Verse"
       },
       {
-        "text": "[C]Great is Your faithfulness"
+        "text": "[G]Great is our faithfulness, [C]Great is Your faithfulness"
       },
       {
-        "text": "[D]You never change"
-      },
-      {
-        "text": "[C]You never fail, [G]O God"
+        "text": "[D]You never change, [C]You never fail, O [G]God"
       },
       {
         "text": ""
       },
       {
-        "text": "[G]True are Your promises"
+        "text": "Verse"
       },
       {
-        "text": "[C]True are Your promises"
+        "text": "[G]True are Your promises, [C]True are Your promises"
       },
       {
-        "text": "[D]You never change"
-      },
-      {
-        "text": "[C]You never fail [G]O God"
+        "text": "[D]You never change, [C]You never fail O [G]God"
       },
       {
         "text": ""
       },
       {
-        "text": "[Em7]So we raise up holy [G]hands"
+        "text": "Chorus"
       },
       {
-        "text": "[C]To praise the Holy [Em7]One"
+        "text": "So we [Em7]raise up holy [G]hands, To [C]praise the Holy [Em7]One"
       },
       {
-        "text": "[C]Who was and [D]is and is to [G]come"
+        "text": "Who [C]was and [D]is and is to [G]come"
       },
       {
-        "text": "[Em7]So we raise up holy [G]hands"
+        "text": "So we [Em7]raise up holy [G]hands"
       },
       {
-        "text": "[C]To praise the Holy [Em7]One"
+        "text": "To [C]praise the Holy [Em7]One"
       },
       {
-        "text": "[C]Who was and [D]is and is to [G]come"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[G]Wide is Your love and grace"
-      },
-      {
-        "text": "[C]Wide is Your love and grace"
-      },
-      {
-        "text": "[D]You never change"
-      },
-      {
-        "text": "[C]You never fail, [G]O God"
+        "text": "Who [C]was and [D]is and is to [G]come"
       },
       {
         "text": ""
       },
       {
-        "text": "[Em7]You were, [C]You are"
+        "text": "Verse"
       },
       {
-        "text": "[G/B]You will always [D]be"
+        "text": "[G]Wide is Your love and grace, [C]Wide is Your love and grace"
+      },
+      {
+        "text": "[D]You never change, [C]You never fail, O [G]God"
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "Bridge"
+      },
+      {
+        "text": "[Em7]You were, [C]You are [G/B]You will always [D]be"
       }
     ]
   },
