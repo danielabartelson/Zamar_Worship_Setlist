@@ -5314,46 +5314,61 @@
     "tempo": "slow",
     "lines": [
       {
-        "text": "[Bm] [F#m] [Em] [Bm] [F#m] [Em] [Bm] [F#m] [Em] [Bm] [F#m] [Em]"
+        "text": "[Bm] [F#m] [Em]"
       },
       {
         "text": ""
       },
       {
-        "text": "[Bm]You Are My [F#m]Hiding [Em]Place, [D]I Run [Bm]to [F#m]you [Em]"
+        "text": "Verse"
       },
       {
-        "text": "[Bm]I need [F#m]Your mercy [Em]and grace, [D]to see [Bm]me [F#m]through [Em]"
+        "text": "[Bm]You Are [F#m]My [Em]Hiding [D]Place, [Bm]I [F#m]Run to [Em]you"
       },
       {
-        "text": "[G]So [A]I'll run to [D]you"
+        "text": "[Bm]I [F#m]need Your [Em]mercy and [D]grace, [Bm]to [F#m]see me [Em]through"
       },
       {
-        "text": ""
-      },
-      {
-        "text": "[A]You are my strength Oh [Em7]God, [D]You will uphold [A]me"
-      },
-      {
-        "text": "[A]You are my shield Oh [Em7]God, [D]You will protect [A]me"
+        "text": "[G]So I'll [A]run to [D]you"
       },
       {
         "text": ""
       },
       {
-        "text": "[Bm]You are my hiding [F#m]place, [Em]I run to [D]you [Bm] [F#m] [Em]"
+        "text": "Chorus"
       },
       {
-        "text": "[Bm]I need [F#m]Your mercy [Em]and grace, [D]To see [Bm]me [F#m]through [Em]"
+        "text": "[A]You are my [Em7]strength Oh God[D], You will [A]uphold me"
       },
       {
-        "text": "[G]So I'll run to [D]You"
+        "text": "[A]You are my [Em7]shield Oh God[D], You will [A]protect me"
       },
       {
-        "text": "[G]So I'll run to [D]You"
+        "text": ""
       },
       {
-        "text": "[G]I'll run to [D]You"
+        "text": "Verse"
+      },
+      {
+        "text": "[Bm]You [F#m]are my [Em]hiding [D]place[Bm], I [F#m]run to [Em]you "
+      },
+      {
+        "text": "[Bm]I [F#m]need Your [Em]mercy and [D]grace[Bm], To [F#m]see me [Em]through"
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "Outro"
+      },
+      {
+        "text": "[G]So I'll [A]run to [D]You"
+      },
+      {
+        "text": "[G]So I'll [A]run to [D]You"
+      },
+      {
+        "text": "[G]I'll [A]run to [D]You"
       }
     ]
   },
