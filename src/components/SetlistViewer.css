@@ -14,14 +14,14 @@
   justify-content: center;
   text-align: center;
   gap: 14px;
-  padding: 40px 20px;
+  padding: calc(40px + var(--safe-top)) 20px 40px;
 }
 
 .setlist-meta {
   flex: 0 0 auto;
   position: relative;
   text-align: center;
-  padding: 10px 12px 4px;
+  padding: calc(10px + var(--safe-top)) 12px 4px;
 }
 
 .setlist-service {
@@ -38,14 +38,15 @@
 
 .setlist-edit-btn {
   position: absolute;
-  right: 12px;
-  top: 12px;
-  background: var(--color-surface);
-  color: var(--color-dark);
-  border: 1.5px solid var(--color-gold);
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: 0.8rem;
+  right: 8px;
+  top: calc(8px + var(--safe-top));
+  height: 40px;
+  padding: 0 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--color-taupe);
+  font-size: 0.9rem;
 }
 
 .viewer-shell {
@@ -112,3 +113,53 @@
   transform-origin: center;
   will-change: transform, opacity;
 }
+
+/* Entrance: service name and date drop in, Edit pops, Share rises last. */
+.setlist-meta-text {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.setlist-edit-btn {
+  animation: pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+}
+.setlist-footer .share-btn {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both;
+}
+.chip-overlay .chip {
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Small switch in the top-left: a music note, with a slash through it when chords are off */
+.setlist-chords-btn {
+  position: absolute;
+  left: 8px;
+  top: calc(8px + var(--safe-top));
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--color-taupe);
+  opacity: 0.6;
+  transition: color 0.3s, opacity 0.3s;
+  animation: pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+}
+.setlist-chords-btn svg { width: 20px; height: 20px; }
+.setlist-chords-on {
+  color: var(--color-dark);
+  opacity: 1;
+}
+.chords-slash-gap {
+  stroke: var(--color-bg);
+  stroke-width: 5;
+}
+.chords-slash-gap,
+.chords-slash {
+  stroke-dasharray: 1;
+  animation: icDraw 0.45s ease-out both;
+}
+@keyframes icDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

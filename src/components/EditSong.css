@@ -105,3 +105,114 @@
   background: #f7ece4;
   color: #8a4a1f;
 }
+
+/* Fields glide in one after another. */
+.edit-song > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+.edit-song > *:nth-child(1) { --i: 0; }
+.edit-song > *:nth-child(2) { --i: 1; }
+.edit-song > *:nth-child(3) { --i: 2; }
+.edit-song > *:nth-child(4) { --i: 3; }
+.edit-song > *:nth-child(5) { --i: 4; }
+.edit-song > *:nth-child(6) { --i: 5; }
+.edit-song > *:nth-child(7) { --i: 6; }
+.edit-song > *:nth-child(8) { --i: 7; }
+.edit-song .save-btn {
+  background-image: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.25) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both, sheen 1s ease 1.8s 1 both;
+}
+
+.manage-song {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+.manage-heading {
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-dark);
+  margin: 0 0 6px;
+}
+.manage-help {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--color-taupe);
+}
+.manage-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.manage-btn {
+  border: 1.5px solid var(--color-border);
+  background: #fff;
+  color: var(--color-dark);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+.manage-btn-danger {
+  color: #8a2f1f;
+  border-color: #d9b3a9;
+}
+.manage-btn-danger-solid {
+  background: #8a2f1f;
+  border-color: #8a2f1f;
+  color: #fff;
+}
+.manage-confirm {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fbefe9;
+  animation: fadeIn 0.3s both;
+}
+.manage-confirm p {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* Year added / Year written / Default key sit in one small row */
+.edit-meta-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; }
+.edit-meta-row input.year-written-input {
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1rem;
+}
+.default-key { display: flex; align-items: center; min-height: 34px; }
+.default-key-step {
+  width: 30px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--color-taupe);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.default-key-name {
+  min-width: 34px;
+  text-align: center;
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-dark);
+}
+.default-key-moved { color: var(--color-gold); }
+.default-key-reset { font-size: 0.8rem; }
+.default-key-help { margin: 8px 0 0; font-size: 0.8rem; color: var(--color-taupe); line-height: 1.4; }

@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import SongView from "./SongView";
 import PublishSetup from "./PublishSetup";
+import YearSelect from "./YearSelect";
+import { currentYear } from "../lib/songYears";
 import { addLocalSong, uniqueId } from "../lib/addedSongs";
 import { getSyncSettings, saveSyncSettings, syncSongsToGitHub } from "../lib/syncSongs";
 import "./SongEditor.css";
@@ -9,6 +11,7 @@ export default function SongEditor({ songs, onChange, onBack }) {
   const [title, setTitle] = useState("");
   const [tempo, setTempo] = useState("fast");
   const [text, setText] = useState("");
+  const [yearAdded, setYearAdded] = useState(currentYear);
   const [settings, setSettings] = useState(getSyncSettings);
   const [syncState, setSyncState] = useState(null); // null | "saving" | "synced" | "local" | "error"
   const [syncError, setSyncError] = useState("");
@@ -24,6 +27,7 @@ export default function SongEditor({ songs, onChange, onBack }) {
       id: uniqueId(title, songs),
       title,
       tempo,
+      yearAdded,
       lines: text.split("\n").map((t) => ({ text: t })),
     };
 
@@ -64,6 +68,11 @@ export default function SongEditor({ songs, onChange, onBack }) {
             <option value="slow">Slow</option>
           </select>
         </div>
+      </div>
+
+      <div className="song-picker-field">
+        <label className="picker-field-label">Year added</label>
+        <YearSelect value={yearAdded} onChange={setYearAdded} />
       </div>
 
       <textarea

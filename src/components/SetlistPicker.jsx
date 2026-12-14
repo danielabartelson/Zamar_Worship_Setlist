@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import SongPickerField from "./SongPickerField";
 import { SLOTS } from "../lib/slots";
+import { getPickerNames, removePickerName } from "../lib/pickerNames";
 import "./SetlistPicker.css";
 
 // Formats "YYYY-MM-DD" as "Sep 24, 2026" from its raw parts (new
@@ -20,7 +21,10 @@ function formatDateDisplay(value) {
 // device), so nothing is lost when you leave this page and come back.
 export default function SetlistPicker({ songs, draft, onDraftChange, onGenerate, onClear }) {
   const [activeSlotId, setActiveSlotId] = useState(null);
+  const [names, setNames] = useState(getPickerNames);
+  const [editNames, setEditNames] = useState(false);
   const { choices, service, date } = draft;
+  const pickedBy = draft.pickedBy || "";
 
   const songsByTempo = useMemo(() => {
     const map = { fast: [], slow: [] };
@@ -82,6 +86,45 @@ export default function SetlistPicker({ songs, draft, onDraftChange, onGenerate,
             />
           </div>
         </div>
+      </div>
+
+      <div className="picker-by">
+        <div className="picker-by-top">
+          <label className="picker-field-label" htmlFor="picked-by">Picked by</label>
+          <input
+            id="picked-by"
+            type="text"
+            placeholder="Type a name…"
+            value={pickedBy}
+            onChange={(e) => onDraftChange({ pickedBy: e.target.value })}
+          />
+        </div>
+        {names.length > 0 && (
+          <div className="name-chips">
+            {names.map((n) => (
+              <span key={n} className="name-chip-wrap">
+                <button
+                  className={"name-chip" + (pickedBy.trim().toLowerCase() === n.toLowerCase() ? " name-chip-on" : "")}
+                  onClick={() => onDraftChange({ pickedBy: pickedBy.trim().toLowerCase() === n.toLowerCase() ? "" : n })}
+                >
+                  {n}
+                </button>
+                {editNames && (
+                  <button
+                    className="name-chip-x"
+                    aria-label={"Forget " + n}
+                    onClick={() => setNames(removePickerName(n))}
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
+            ))}
+            <button className="link-btn name-edit-btn" onClick={() => setEditNames(!editNames)}>
+              {editNames ? "Done" : "Edit names"}
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="picker-slots">

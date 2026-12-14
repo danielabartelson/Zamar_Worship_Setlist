@@ -200,3 +200,23 @@
   width: 22px;
   height: 22px;
 }
+
+/* The first screenful of songs glides in one after another. */
+.song-list-scroll > div {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 12) * 110ms);
+}
+.song-list-scroll > div:nth-child(1) { --i: 0; }
+.song-list-scroll > div:nth-child(2) { --i: 1; }
+.song-list-scroll > div:nth-child(3) { --i: 2; }
+.song-list-scroll > div:nth-child(4) { --i: 3; }
+.song-list-scroll > div:nth-child(5) { --i: 4; }
+.song-list-scroll > div:nth-child(6) { --i: 5; }
+.song-list-scroll > div:nth-child(7) { --i: 6; }
+.song-list-scroll > div:nth-child(8) { --i: 7; }
+.song-list-scroll > div:nth-child(9) { --i: 8; }
+.song-list-scroll > div:nth-child(10) { --i: 9; }
+.song-list-scroll > div:nth-child(11) { --i: 10; }
+.song-list-scroll > div:nth-child(12) { --i: 11; }
+.song-list-scroll > div:nth-child(13) { --i: 12; }
+.song-list-scroll > div:nth-child(14) { --i: 13; }

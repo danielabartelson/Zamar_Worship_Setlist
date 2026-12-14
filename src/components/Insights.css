@@ -1,0 +1,18 @@
+.insights { display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; }
+.insight-card {
+  /* No box: each chart is a plain section divided by a thin tan line. */
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--color-border);
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.insight-card:first-child { border-top: none; padding-top: 6px; }
+.insight-card:nth-child(2) { animation-delay: 0.15s; }
+.insight-card:nth-child(3) { animation-delay: 0.3s; }
+.insight-card h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-bold);
+  font-size: 1rem;
+  color: var(--color-dark);
+}
+.insight-sub { margin: 0 0 10px; font-size: 0.8rem; color: var(--color-taupe); line-height: 1.35; }
+.insight-note { margin: 10px 0 0; font-size: 0.8rem; color: var(--color-taupe); line-height: 1.35; }

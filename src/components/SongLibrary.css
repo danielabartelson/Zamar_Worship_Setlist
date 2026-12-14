@@ -113,3 +113,58 @@
 .library-status-saving { color: var(--color-taupe); }
 .library-status-ok { color: #2f5a34; }
 .library-status-error { color: #8a4a1f; }
+
+.song-library > .library-top,
+.song-library > .library-search {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.song-library > .library-search { animation-delay: 0.15s; }
+/* Slides in from the right, then gives one soft gold glow that fades away. */
+.library-add-btn {
+  animation: addIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both,
+    addGlow 1.4s ease-out 1.2s both;
+}
+@keyframes addIn {
+  from { opacity: 0; transform: translateX(28px); }
+}
+@keyframes addGlow {
+  0% { box-shadow: 0 0 0 0 rgba(133, 121, 71, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(133, 121, 71, 0); }
+}
+
+/* Active / Retired switch: the page you're on is solid gold, the other is faded */
+.library-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.library-tab {
+  flex: 1;
+  padding: 8px 8px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  background: transparent;
+  color: var(--color-taupe);
+  border: 1.5px solid var(--color-border);
+  opacity: 0.6;
+  transition: background 0.3s, color 0.3s, opacity 0.3s, border-color 0.3s;
+}
+.library-tab.active {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #fff;
+  opacity: 1;
+  font-family: var(--font-bold);
+  font-weight: 700;
+}
+.library-retired-note {
+  margin: -4px 0 10px;
+  font-size: 0.8rem;
+  color: var(--color-taupe);
+  line-height: 1.35;
+}
+.library-restore-btn {
+  color: var(--color-dark);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}

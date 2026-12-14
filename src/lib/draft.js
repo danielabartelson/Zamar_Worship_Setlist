@@ -11,7 +11,7 @@ function today() {
 }
 
 export function emptyDraft() {
-  return { service: "", date: today(), choices: {}, historyTs: null };
+  return { service: "", pickedBy: "", date: today(), choices: {}, historyTs: null };
 }
 
 export function loadDraft() {
@@ -59,6 +59,7 @@ export function draftToSetlist(draft) {
   return {
     service: draft.service || "Sunday Service",
     date: draft.date,
+    pickedBy: (draft.pickedBy || "").trim(),
     songIds: slots.map((s) => s.songId).filter(Boolean),
     slots,
   };

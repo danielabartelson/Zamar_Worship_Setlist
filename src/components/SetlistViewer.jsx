@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import SongView from "./SongView";
+import { loadShifts, saveShifts } from "../lib/transposeStore";
 import { buildSetlistUrl } from "../lib/setlistCode";
 import "./SetlistViewer.css";
 
@@ -23,6 +24,36 @@ export default function SetlistViewer({ setlist, songsById, onEdit, onBuild }) {
   const slots = (setlist.slots || []).filter((s) => s.songId && songsById[s.songId]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [shifts, setShifts] = useState(loadShifts);
+  const setShift = (songId, n) => {
+    // keep within one octave either way: 12 half steps is the same key again
+    const v = ((((n % 12) + 12) % 12) + 6) % 12 - 6;
+    setShifts((prev) => {
+      const next = { ...prev };
+      if (v === 0) delete next[songId];
+      else next[songId] = v;
+      saveShifts(next);
+      return next;
+    });
+  };
+  // Singers can switch the chords off and just read the lyrics. The choice
+  // is remembered on this device.
+  const [showChords, setShowChords] = useState(() => {
+    try {
+      return localStorage.getItem("arw-worship-show-chords") !== "off";
+    } catch (e) {
+      return true;
+    }
+  });
+  function toggleChords() {
+    const next = !showChords;
+    setShowChords(next);
+    try {
+      localStorage.setItem("arw-worship-show-chords", next ? "on" : "off");
+    } catch (e) {
+      /* ignore storage errors */
+    }
+  }
   const [shareStatus, setShareStatus] = useState("");
   const pagerRef = useRef(null);
   const indexRef = useRef(0);
@@ -106,8 +137,29 @@ export default function SetlistViewer({ setlist, songsById, onEdit, onBuild }) {
       <div className="setlist-meta">
         <div className="setlist-meta-text">
           <div className="setlist-service">{setlist.service}</div>
-          <div className="setlist-date">{prettyDate(setlist.date)}</div>
+          <div className="setlist-date">
+            {prettyDate(setlist.date)}
+            {setlist.pickedBy ? ` · Picked by ${setlist.pickedBy}` : ""}
+          </div>
         </div>
+        <button
+          className={"setlist-chords-btn" + (showChords ? " setlist-chords-on" : "")}
+          onClick={toggleChords}
+          aria-pressed={showChords}
+          aria-label={showChords ? "Chords on. Tap to hide chords" : "Chords off. Tap to show chords"}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 18V5l10-2v13" />
+            <circle cx="6.5" cy="18" r="2.6" fill="currentColor" />
+            <circle cx="16.5" cy="16" r="2.6" fill="currentColor" />
+            {!showChords && (
+              <>
+                <path className="chords-slash-gap" pathLength="1" d="M4 4l16 16" />
+                <path className="chords-slash" pathLength="1" d="M4 4l16 16" />
+              </>
+            )}
+          </svg>
+        </button>
         {onEdit && (
           <button className="setlist-edit-btn" onClick={onEdit}>
             Edit
@@ -128,6 +180,10 @@ export default function SetlistViewer({ setlist, songsById, onEdit, onBuild }) {
               <SongView
                 song={songsById[slot.songId]}
                 revealed={revealed}
+                animate
+                showChords={showChords}
+                shift={shifts[slot.songId] || 0}
+                onShift={(n) => setShift(slot.songId, n)}
                 onTapBody={() => setRevealed((r) => !r)}
               />
             </div>
@@ -140,6 +196,7 @@ export default function SetlistViewer({ setlist, songsById, onEdit, onBuild }) {
               <button
                 key={slot.id}
                 className={"chip" + (i === safeIndex ? " chip-active" : "")}
+                style={{ "--i": Math.min(i, 8) }}
                 onClick={() => goTo(i)}
               >
                 {songsById[slot.songId].title}

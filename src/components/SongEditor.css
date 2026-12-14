@@ -98,3 +98,23 @@
   background: #f7ece4;
   color: #8a4a1f;
 }
+
+/* Fields glide in one after another. */
+.song-editor > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+.song-editor > *:nth-child(1) { --i: 0; }
+.song-editor > *:nth-child(2) { --i: 1; }
+.song-editor > *:nth-child(3) { --i: 2; }
+.song-editor > *:nth-child(4) { --i: 3; }
+.song-editor > *:nth-child(5) { --i: 4; }
+.song-editor > *:nth-child(6) { --i: 5; }
+.song-editor > *:nth-child(7) { --i: 6; }
+.song-editor > *:nth-child(8) { --i: 7; }
+.song-editor .save-btn {
+  background-image: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.25) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both, sheen 1s ease 1.8s 1 both;
+}

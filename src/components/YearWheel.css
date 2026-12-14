@@ -1,0 +1,47 @@
+.year-wheel {
+  position: relative;
+  height: 190px; /* five rows */
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
+}
+.year-wheel-band {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 76px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(133, 121, 71, 0.14);
+  pointer-events: none;
+}
+.year-wheel-scroll {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  padding: 76px 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.year-wheel-scroll::-webkit-scrollbar { display: none; }
+.year-wheel-item {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: 1.05rem;
+  color: var(--color-taupe);
+  cursor: pointer;
+  user-select: none;
+}
+.year-wheel-item-on {
+  color: var(--color-dark);
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-size: 1.2rem;
+}

@@ -2,21 +2,28 @@ import { useMemo, useRef, useState } from "react";
 import { TEMPO_LABELS } from "../data/sampleSongs";
 import { setOverride } from "../lib/songOverrides";
 import { getSyncSettings, syncSongsToGitHub } from "../lib/syncSongs";
+import { setRetired, resultText } from "../lib/songActions";
 import "./SongLibrary.css";
 
 const AZ_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-export default function SongLibrary({ songs, onChange, onAddSong, onEditSong }) {
+export default function SongLibrary({ songs, onChange, onAddSong, onEditSong, onNotify }) {
+  const [tab, setTab] = useState("active"); // "active" | "retired"
   const [query, setQuery] = useState("");
   const scrollRef = useRef(null);
   const [status, setStatus] = useState(null); // null | { kind: "saving" | "ok" | "error", text }
 
+  const activeCount = useMemo(() => songs.filter((s) => !s.retired).length, [songs]);
+  const retiredCount = songs.length - activeCount;
+  const showRetired = tab === "retired";
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return songs
+      .filter((s) => Boolean(s.retired) === showRetired)
       .filter((s) => !q || s.title.toLowerCase().includes(q))
       .sort((a, b) => a.title.localeCompare(b.title));
-  }, [songs, query]);
+  }, [songs, query, showRetired]);
 
   const lettersPresent = useMemo(() => {
     const set = new Set();
@@ -51,6 +58,14 @@ export default function SongLibrary({ songs, onChange, onAddSong, onEditSong }) 
     );
   }
 
+  async function handleRestore(song) {
+    onNotify("saving", "Restoring…");
+    const result = await setRetired(song, false, songs);
+    onChange();
+    const r = resultText("restore", song.title, result);
+    onNotify(r.kind, r.text);
+  }
+
   function jumpToLetter(letter) {
     const el = document.getElementById("library-letter-" + letter);
     if (el && scrollRef.current) {
@@ -76,12 +91,42 @@ export default function SongLibrary({ songs, onChange, onAddSong, onEditSong }) 
         className="library-search"
       />
 
+      <div className="library-tabs" role="tablist">
+        <button
+          role="tab"
+          aria-selected={!showRetired}
+          className={"library-tab" + (!showRetired ? " active" : "")}
+          onClick={() => setTab("active")}
+        >
+          Active ({activeCount})
+        </button>
+        <button
+          role="tab"
+          aria-selected={showRetired}
+          className={"library-tab" + (showRetired ? " active" : "")}
+          onClick={() => setTab("retired")}
+        >
+          Retired ({retiredCount})
+        </button>
+      </div>
+      {showRetired && (
+        <p className="library-retired-note">
+          Retired songs are hidden from the setlist pickers. Restore one to use it again.
+        </p>
+      )}
+
       {status && <p className={"library-status library-status-" + status.kind}>{status.text}</p>}
 
       <div className="song-list-panel">
         <div className="song-list-scroll" ref={scrollRef}>
           {filtered.length === 0 && (
-            <div className="library-empty">No songs match "{query}".</div>
+            <div className="library-empty">
+              {query
+                ? `No songs match "${query}".`
+                : showRetired
+                ? "No retired songs yet. Use Retire on a song's Edit page."
+                : "No songs yet."}
+            </div>
           )}
           {filtered.map((s) => {
             const letter = (s.title[0] || "").toUpperCase();
@@ -97,13 +142,19 @@ export default function SongLibrary({ songs, onChange, onAddSong, onEditSong }) 
                 <div className="library-row">
                   <div className="library-row-title">{s.title}</div>
                   <div className="library-row-controls">
-                    <select
-                      value={s.tempo}
-                      onChange={(e) => handleTempoChange(s.id, e.target.value)}
-                    >
-                      <option value="fast">{TEMPO_LABELS.fast}</option>
-                      <option value="slow">{TEMPO_LABELS.slow}</option>
-                    </select>
+                    {showRetired ? (
+                      <button className="link-btn library-restore-btn" onClick={() => handleRestore(s)}>
+                        Restore
+                      </button>
+                    ) : (
+                      <select
+                        value={s.tempo}
+                        onChange={(e) => handleTempoChange(s.id, e.target.value)}
+                      >
+                        <option value="fast">{TEMPO_LABELS.fast}</option>
+                        <option value="slow">{TEMPO_LABELS.slow}</option>
+                      </select>
+                    )}
                     <button className="link-btn library-edit-btn" onClick={() => onEditSong(s.id)}>
                       Edit
                     </button>

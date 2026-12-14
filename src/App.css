@@ -11,6 +11,8 @@
    else). The bar is roughly double its old height so there's comfortable
    room below that cutout on every device. */
 .brand-header {
+  position: relative;
+  overflow: hidden;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
@@ -21,13 +23,25 @@
 }
 
 .logo {
+  /* Comes into focus, like a camera pulling focus. */
+  animation: logoFocus 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   height: 56px;
   width: auto;
   border-radius: 4px;
   flex: 0 0 auto;
 }
+.logo:active { opacity: 0.7; transition: opacity 0.15s; }
+
+@keyframes logoFocus {
+  from { opacity: 0; filter: blur(14px); transform: scale(1.18); }
+  60% { opacity: 1; }
+  to { filter: blur(0); transform: scale(1); }
+}
 
 .brand-title {
+  /* Tracks in from wide spacing while sharpening. */
+  position: relative;
+  animation: titleTrack 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
   font-family: var(--font-bold);
   font-weight: 700;
   font-size: 1.05rem;
@@ -36,6 +50,10 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+@keyframes titleTrack {
+  from { opacity: 0; filter: blur(8px); letter-spacing: 0.4em; }
+  to { filter: blur(0); letter-spacing: 0.02em; }
 }
 
 .header-actions {
@@ -72,3 +90,22 @@
     height: 44px;
   }
 }
+
+/* Each page fades in as you switch to it. */
+.app-main > * {
+  animation: fadeIn 0.45s ease both;
+}
+
+/* Short message after Retire / Restore / Delete */
+.app-notice {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+  background: var(--color-dark);
+  color: #fff;
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.app-notice-saving { background: var(--color-taupe); }
+.app-notice-error { background: #8a4a1f; }

@@ -85,7 +85,15 @@ async function doSync(songs, settings, message) {
     }
     const current = await getRes.json();
 
-    const newContent = JSON.stringify(songs, null, 2) + "\n";
+    // Only retired songs carry a "retired" flag in the published file.
+    const clean = songs.map(({ retired, yearAdded, defaultShift, yearWritten, ...rest }) => {
+      let out = retired ? { ...rest, retired: true } : rest;
+      if (yearAdded != null) out = { ...out, yearAdded };
+      if (defaultShift) out = { ...out, defaultShift };
+      if (yearWritten != null) out = { ...out, yearWritten };
+      return out;
+    });
+    const newContent = JSON.stringify(clean, null, 2) + "\n";
     const putRes = await fetch(`${GITHUB_API}/repos/${repo}/contents/${FILE_PATH}`, {
       method: "PUT",
       headers: { ...headers, "Content-Type": "application/json" },
@@ -107,6 +115,52 @@ async function doSync(songs, settings, message) {
     }
 
     return { ok: true };
+  } catch (e) {
+    return { ok: false, error: `Couldn't reach GitHub: ${e.message}` };
+  }
+}
+
+// Publishes the review checklist (src/data/reviewed.json). Same token and
+// repo as song edits; creates the file the first time.
+const REVIEWED_PATH = "src/data/reviewed.json";
+
+export function syncReviewedToGitHub(content, settings) {
+  const run = queue.then(() => doSyncReviewed(content, settings));
+  queue = run.catch(() => {});
+  return run;
+}
+
+async function doSyncReviewed(content, settings) {
+  const token = ((settings && settings.token) || "").trim();
+  const repo = ((settings && settings.repo) || "").trim();
+  if (!token || !repo) return { ok: false, error: "Add your GitHub token first." };
+  const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" };
+  try {
+    const getRes = await fetch(
+      `${GITHUB_API}/repos/${repo}/contents/${REVIEWED_PATH}?ref=${encodeURIComponent(BRANCH)}`,
+      { headers }
+    );
+    let sha;
+    if (getRes.ok) sha = (await getRes.json()).sha;
+    else if (getRes.status !== 404) {
+      const detail = await githubErrorMessage(getRes);
+      return { ok: false, error: `GitHub said: "${detail}".` };
+    }
+    const putRes = await fetch(`${GITHUB_API}/repos/${repo}/contents/${REVIEWED_PATH}`, {
+      method: "PUT",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: "Update review checklist from Zamar Setlist app",
+        content: utf8ToBase64(JSON.stringify(content, null, 2) + "\n"),
+        ...(sha ? { sha } : {}),
+        branch: BRANCH,
+      }),
+    });
+    if (!putRes.ok) {
+      const detail = await githubErrorMessage(putRes);
+      return { ok: false, error: `GitHub said: "${detail}". The token needs "Contents: Read and write" permission on this repo.` };
+    }
+    return { ok: true, updatedAt: content.updatedAt };
   } catch (e) {
     return { ok: false, error: `Couldn't reach GitHub: ${e.message}` };
   }

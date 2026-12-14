@@ -38,12 +38,17 @@
   box-sizing: border-box;
 }
 
+/* The page behind the app is white (the same color as the bottom tab bar),
+   so if a phone/tablet ever leaves a sliver of screen below the app, it
+   blends into the tab bar instead of showing as a cream stripe. The app
+   itself (#root) paints the cream. */
 html,
 body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: var(--color-bg);
+  overscroll-behavior: none;
+  background: #ffffff;
   color: var(--color-text);
   font-family: var(--font-regular);
   -webkit-tap-highlight-color: transparent;
@@ -59,6 +64,7 @@ body {
   left: 0;
   display: flex;
   flex-direction: column;
+  background: var(--color-bg);
 }
 
 button {
@@ -110,4 +116,57 @@ select:focus,
 input:focus {
   outline: 2px solid var(--color-gold);
   outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Animations (about 2 seconds start to finish on each page)           */
+/* ------------------------------------------------------------------ */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes drawLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes pop {
+  0%   { transform: scale(0.55); }
+  60%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes sheen {
+  from { background-position: 160% 0; }
+  to   { background-position: -60% 0; }
+}
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(var(--w, 1)); }
+}
+@keyframes logoIn {
+  0%   { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Anything marked .anim-rise (or a child of a .stagger list) glides up and
+   fades in, one after another; --i is its place in line. */
+.anim-rise,
+.stagger > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 130ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

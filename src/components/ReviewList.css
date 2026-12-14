@@ -1,0 +1,48 @@
+.review { display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
+.review-head { padding: 4px 0 8px; border-bottom: 1px solid var(--color-border); }
+.review-filters { display: flex; gap: 6px; }
+.review-list { list-style: none; margin: 0; padding: 0; }
+.review-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--color-border);
+}
+.review-title { flex: 1; min-width: 0; font-size: 0.95rem; color: var(--color-text); cursor: pointer; transition: color 0.3s; }
+.review-title-done { color: var(--color-taupe); }
+.review-edit { flex: none; font-size: 0.85rem; }
+.review-empty { padding: 26px 0; text-align: center; color: var(--color-text-muted); }
+.review-check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.8px solid var(--color-gold);
+  background: transparent;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, border-color 0.3s;
+}
+.review-check svg { width: 16px; height: 16px; }
+.review-check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.review-check-on { background: var(--color-gold); }
+.review-check-on path { animation: icDraw 0.5s cubic-bezier(0.45, 0.1, 0.25, 1) both; }
+@keyframes icDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.review-sync { display: flex; flex-direction: column; gap: 8px; }
+.review-sync-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.review-sync-state { font-size: 0.82rem; color: var(--color-taupe); }
+.review-sync-dirty { color: #8a4a1f; }
+.review-sync-btn {
+  background: var(--color-dark); color: #fff; border-radius: 20px; padding: 7px 16px; font-size: 0.82rem;
+}
+.review-sync-btn:disabled { opacity: 0.6; }
+.review-sync-help { margin: 0; font-size: 0.8rem; color: var(--color-taupe); line-height: 1.4; }
+.review-sync-msg { margin: 0; font-size: 0.8rem; line-height: 1.35; }
+.review-sync-ok { color: #2f5a34; }
+.review-sync-error { color: #8a4a1f; }

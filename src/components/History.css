@@ -88,11 +88,13 @@
 }
 
 .history-card {
-  background: var(--color-surface);
-  border: 1.5px solid var(--color-border);
-  border-radius: 12px;
-  padding: 10px 14px 8px;
-  margin-bottom: 8px;
+  /* Plain rows with a thin tan divider -- no boxes. */
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 12px 2px 10px;
+  margin-bottom: 0;
 }
 
 .history-card-top {
@@ -193,3 +195,104 @@
   color: var(--color-taupe);
   font-size: 0.8rem;
 }
+
+/* Entrance animations: cards glide in one by one; the Song Stats bars grow. */
+.history-scroll > section > *,
+.history > .history-top,
+.history > .history-seg {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+.history-scroll > section > *:nth-child(1) { --i: 0; }
+.history-scroll > section > *:nth-child(2) { --i: 1; }
+.history-scroll > section > *:nth-child(3) { --i: 2; }
+.history-scroll > section > *:nth-child(4) { --i: 3; }
+.history-scroll > section > *:nth-child(5) { --i: 4; }
+.history-scroll > section > *:nth-child(6) { --i: 5; }
+.history-scroll > section > *:nth-child(7) { --i: 6; }
+.history-scroll > section > *:nth-child(8) { --i: 7; }
+.history-scroll > section > *:nth-child(9) { --i: 8; }
+
+.history-stats > * { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.history-stats > *:nth-child(1) { --i: 0; }
+.history-stats > *:nth-child(2) { --i: 1; }
+.history-stats > *:nth-child(3) { --i: 2; }
+.history-stats > *:nth-child(4) { --i: 3; }
+.history-stats > *:nth-child(5) { --i: 4; }
+
+.stats-table tbody tr {
+  animation: fadeIn 0.7s ease both;
+  animation-delay: calc(0.5s + var(--i, 14) * 60ms);
+}
+.stats-table tbody tr:nth-child(1) { --i: 0; }
+.stats-table tbody tr:nth-child(2) { --i: 1; }
+.stats-table tbody tr:nth-child(3) { --i: 2; }
+.stats-table tbody tr:nth-child(4) { --i: 3; }
+.stats-table tbody tr:nth-child(5) { --i: 4; }
+.stats-table tbody tr:nth-child(6) { --i: 5; }
+.stats-table tbody tr:nth-child(7) { --i: 6; }
+.stats-table tbody tr:nth-child(8) { --i: 7; }
+.stats-table tbody tr:nth-child(9) { --i: 8; }
+.stats-table tbody tr:nth-child(10) { --i: 9; }
+.stats-table tbody tr:nth-child(11) { --i: 10; }
+.stats-table tbody tr:nth-child(12) { --i: 11; }
+.stats-table tbody tr:nth-child(13) { --i: 12; }
+.stats-table tbody tr:nth-child(14) { --i: 13; }
+.stats-table tbody tr:nth-child(15) { --i: 14; }
+.stats-table tbody tr:nth-child(16) { --i: 15; }
+
+.stat-bar {
+  display: block;
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: var(--color-khaki);
+  overflow: hidden;
+}
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-gold);
+  transform-origin: left;
+  transform: scaleX(var(--w, 1));
+  animation: growBar 1.6s cubic-bezier(0.3, 0.7, 0.2, 1) 0.6s both;
+}
+
+.history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.history-top .history-heading { animation: none; }
+.history-backup-btn {
+  background: var(--color-surface);
+  color: var(--color-dark);
+  border: 1.5px solid var(--color-gold);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+/* Which days of the week count toward totals and stats */
+.day-filter { display: flex; flex-direction: column; gap: 6px; }
+.day-filter-label { font-size: 0.75rem; color: var(--color-taupe); }
+.day-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.day-chip {
+  background: var(--color-surface);
+  color: var(--color-taupe);
+  border: 1.5px dashed var(--color-border);
+  border-radius: 16px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  text-decoration: line-through;
+}
+.day-chip em { font-style: normal; font-size: 0.72rem; opacity: 0.8; margin-left: 2px; }
+.day-chip-on {
+  background: var(--color-dark);
+  color: #fff;
+  border: 1.5px solid var(--color-dark);
+  text-decoration: none;
+}
+.history-card-off { opacity: 0.55; }
+.history-card-flag { font-size: 0.72rem; color: #8a4a1f; margin-bottom: 4px; }
+.history-leave-btn { margin-top: 6px; font-size: 0.78rem; color: var(--color-taupe); text-decoration: underline; }

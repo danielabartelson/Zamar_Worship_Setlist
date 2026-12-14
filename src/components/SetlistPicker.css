@@ -200,3 +200,55 @@
   margin: 6px 0 0;
 }
 
+
+/* Entrance: heading, date row, each slot, then the button -- one by one,
+   about 2 seconds in all. */
+.setlist-picker:not(.setlist-picker-picking) > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 170ms);
+}
+.setlist-picker > :nth-child(1) { --i: 0; }
+.setlist-picker > :nth-child(2) { --i: 1; }
+.setlist-picker > :nth-child(3) { --i: 2; }
+.setlist-picker > :nth-child(4) { --i: 4.5; }
+.setlist-picker > :nth-child(5) { --i: 5.5; }
+.setlist-picker > :nth-child(6) { --i: 6; }
+.picker-slots { animation: none !important; }
+.picker-slots .slot-row {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.34s + var(--i, 0) * 170ms);
+}
+.picker-slots .slot-row:nth-child(1) { --i: 0; }
+.picker-slots .slot-row:nth-child(2) { --i: 1; }
+.picker-slots .slot-row:nth-child(3) { --i: 2; }
+.picker-slots .slot-row:nth-child(4) { --i: 3; }
+.picker-slots .slot-row:nth-child(5) { --i: 4; }
+
+/* A soft light sweeps across the Generate button once everything is in. */
+.picker-generate-btn:not(:disabled) {
+  background-image: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s both, sheen 1s ease 1.7s 1 both;
+}
+.song-picker-panel {
+  animation: slideIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Who picked this setlist */
+.picker-by { padding: 12px 0 10px; border-bottom: 1px solid var(--color-border); }
+.picker-by-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.picker-by-top input[type="text"] {
+  flex: 1; border: none; background: transparent; padding: 4px 0; height: auto;
+  font-size: 0.98rem; text-align: right;
+}
+.picker-by-top input:focus { outline: none; }
+.name-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; justify-content: flex-end; }
+.name-chip-wrap { display: inline-flex; align-items: center; gap: 2px; }
+.name-chip {
+  background: transparent; color: var(--color-taupe); border: 1.5px solid var(--color-border);
+  border-radius: 16px; padding: 5px 12px; font-size: 0.82rem;
+}
+.name-chip-on { background: var(--color-gold); border-color: var(--color-gold); color: #fff; }
+.name-chip-x { background: transparent; color: #8a2f1f; font-size: 1.1rem; padding: 0 4px; line-height: 1; }
+.name-edit-btn { font-size: 0.78rem; color: var(--color-taupe); text-decoration: underline; margin-left: 4px; }

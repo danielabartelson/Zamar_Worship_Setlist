@@ -3,6 +3,8 @@
 // entirely from these events: the list of setlists, the monthly/yearly
 // totals, and the per-song counts.
 
+import { isCounted } from "./statsFilter";
+
 const KEY = "arw-worship-song-usage";
 
 export function getUsageEvents() {
@@ -42,18 +44,33 @@ export function recordSetlistUsage(setlist, replaceTs) {
 
   const ts = Date.now();
   slots.forEach((s) => {
-    events.push({ songId: s.songId, date, ts, service: setlist.service || "", slot: s.id });
+    events.push({
+      songId: s.songId,
+      date,
+      ts,
+      service: setlist.service || "",
+      pickedBy: setlist.pickedBy || "",
+      slot: s.id,
+    });
   });
   saveUsageEvents(events);
   return ts;
 }
 
-// One entry per generated setlist, newest first.
-export function getSetlistHistory() {
+// One entry per generated setlist, newest first. `counted` is false for
+// setlists left out of the stats (see statsFilter.js).
+export function getSetlistHistory(filter = { days: [], hidden: [] }) {
   const groups = new Map();
   getUsageEvents().forEach((ev) => {
     if (!groups.has(ev.ts)) {
-      groups.set(ev.ts, { ts: ev.ts, date: ev.date, service: ev.service || "", songIds: [] });
+      groups.set(ev.ts, {
+        ts: ev.ts,
+        date: ev.date,
+        service: ev.service || "",
+        pickedBy: ev.pickedBy || "",
+        songIds: [],
+        counted: isCounted(ev.date, ev.ts, filter),
+      });
     }
     groups.get(ev.ts).songIds.push(ev.songId);
   });
@@ -74,13 +91,16 @@ export function buildHistoryTree(history) {
     if (!years.has(year)) years.set(year, { year, setlists: 0, songs: 0, months: new Map() });
     const y = years.get(year);
     if (!y.months.has(monthKey)) {
-      y.months.set(monthKey, { key: monthKey, label: monthLabel(monthKey), setlists: [], songs: 0 });
+      y.months.set(monthKey, { key: monthKey, label: monthLabel(monthKey), setlists: [], counted: 0, songs: 0 });
     }
     const m = y.months.get(monthKey);
     m.setlists.push(sl);
-    m.songs += sl.songIds.length;
-    y.setlists += 1;
-    y.songs += sl.songIds.length;
+    if (sl.counted !== false) {
+      m.counted += 1;
+      m.songs += sl.songIds.length;
+      y.setlists += 1;
+      y.songs += sl.songIds.length;
+    }
   });
   return [...years.values()]
     .sort((a, b) => b.year.localeCompare(a.year))
@@ -102,7 +122,7 @@ export function getPeriodOptions(tree) {
 // Per-song play counts for one period (a month, a year, or all time),
 // plus each song's all-time last-played date. Songs never played in the
 // period are included with 0 so gaps are easy to spot.
-export function getSongStatsForPeriod(songs, period) {
+export function getSongStatsForPeriod(songs, period, filter = { days: [], hidden: [] }) {
   const prefix = period === "all" ? "" : period.split(":")[1];
   const bySong = {};
   songs.forEach((s) => {
@@ -110,9 +130,14 @@ export function getSongStatsForPeriod(songs, period) {
   });
   getUsageEvents().forEach((ev) => {
     const entry = bySong[ev.songId];
-    if (!entry) return;
+    if (!entry || !isCounted(ev.date, ev.ts, filter)) return;
     if (ev.date.startsWith(prefix)) entry.count += 1;
     if (!entry.lastPlayed || ev.date > entry.lastPlayed) entry.lastPlayed = ev.date;
   });
   return Object.values(bySong);
+}
+
+// Every counted play (one per song per setlist) -- used by the Insights charts.
+export function getCountedEvents(filter) {
+  return getUsageEvents().filter((ev) => isCounted(ev.date, ev.ts, filter));
 }
