@@ -8,7 +8,7 @@
   display: flex;
   background: var(--color-surface);
   border-top: 1px solid var(--color-gold);
-  padding-bottom: var(--safe-bottom);
+  padding-bottom: max(var(--safe-bottom), var(--nav-extra-bottom, 0px));
 }
 
 .bottom-nav-btn {
