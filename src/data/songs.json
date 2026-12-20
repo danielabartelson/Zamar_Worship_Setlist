@@ -1989,16 +1989,13 @@
     "tempo": "slow",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "In Your [G]Pres[D]ence, [Em]that's where I [C]belong"
       },
       {
-        "text": ""
-      },
-      {
         "text": "In Your [G]Pres[D]ence, [Em]that's where I'm made [C]strong"
-      },
-      {
-        "text": ""
       },
       {
         "text": "In your [G]Pres[D]ence, Oh [C]Lord"
@@ -2007,10 +2004,10 @@
         "text": ""
       },
       {
-        "text": "[Em]Seeking your [D]face, [Em]Knowing your [D]grace"
+        "text": "Chorus"
       },
       {
-        "text": ""
+        "text": "[Em]Seeking your [D]face, [Em]Knowing your [D]grace"
       },
       {
         "text": "[C]In your [D]presence [C]oh lord"
