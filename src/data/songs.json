@@ -1981,19 +1981,19 @@
     "tempo": "slow",
     "lines": [
       {
-        "text": "[G]In [D]Your [Em]Presence, that's where I [C]belong"
+        "text": "In Your [G]Pres[D]ence, [Em]that's where I [C]belong"
       },
       {
         "text": ""
       },
       {
-        "text": "[G]In [D]Your [Em]Presence, that's where I'm made [C]strong"
+        "text": "In Your [G]Pres[D]ence, [Em]that's where I'm made [C]strong"
       },
       {
         "text": ""
       },
       {
-        "text": "[G]In [D]your Presence, [C]Oh Lord"
+        "text": "In your [G]Pres[D]ence, Oh [C]Lord"
       },
       {
         "text": ""
@@ -2008,6 +2008,7 @@
         "text": "[C]In your [D]presence [C]oh lord"
       }
     ],
+    "yearAdded": "2000s",
     "yearWritten": 1990
   },
   {
