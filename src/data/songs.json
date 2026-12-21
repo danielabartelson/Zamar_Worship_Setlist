@@ -333,52 +333,61 @@
     "tempo": "fast",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "[D]Blessing and honor, glory and power"
       },
       {
-        "text": "[Bm]Be unto the [A]Ancient of Days [D]"
+        "text": "Be unto the [Bm]Ancient of [A]Days"
       },
       {
         "text": "[D]From every nation, all of creation"
       },
       {
-        "text": "[Bm]Bow before the [A]Ancient of [D]Days..."
+        "text": "[Bm]Bow before the [A]Ancient of [D]Days"
       },
       {
         "text": ""
+      },
+      {
+        "text": "Chorus"
       },
       {
         "text": "[G]Every tongue in [Em7]heaven and [A]earth"
       },
       {
-        "text": "[D/F#]Shall declare Your [F#m]glory"
+        "text": "Shall [D/F#]declare Your [F#m]glory"
       },
       {
-        "text": "[G]Every knee shall [Em7]bow at Your [A]throne in wor-[D/F#]ship [F#m]"
+        "text": "[G]Every knee shall [Em7]bow at Your [A]throne in [D/F#]wor[F#m]ship"
       },
       {
         "text": "[G]You will be [Em7]exalted, O [A]God,"
       },
       {
-        "text": "[D/F#][F#m]and Your kingdom shall [G]not pass [Em]away [A]"
+        "text": "[D/F#]and [F#m]Your [G]kingdom shall [Em]not pass [A]away"
       },
       {
-        "text": "[G]O Ancient of [A]days [D]"
+        "text": "[G]O Ancient [A]of [D]days"
       },
       {
         "text": ""
       },
       {
+        "text": "Bridge"
+      },
+      {
         "text": "[D]Your kingdom shall reign over all the earth"
       },
       {
-        "text": "[C]Sing unto the [G]Ancient of [Am][G]Days [D]"
+        "text": "[C]Sing [G]unto the [Am]Ancient [G]of [D]Days"
       },
       {
         "text": "[D]For none can compare to Your matchless worth"
       },
       {
-        "text": "[C]Sing unto the [G]Ancient of [Am][G]Days [D]"
+        "text": "[C]Sing [G]unto the [Am]Ancient [G]of [D]Days"
       }
     ],
     "yearWritten": 1992
