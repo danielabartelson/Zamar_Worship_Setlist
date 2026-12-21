@@ -501,18 +501,22 @@
     "tempo": "fast",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "[F]At the cross, at the cross where I first saw the [C]light"
       },
       {
         "text": "[F]and the burden of my heart rolled away"
       },
       {
-        "text": "[Bb]It was there by faith, I received my [F]sight [Dm]"
+        "text": "[Bb]It was there by faith, I [F]received my [Dm]sight"
       },
       {
         "text": "[Gm]And now I am happy all the [C]day. [F]"
       }
     ],
+    "yearAdded": "pre-1990",
     "yearWritten": 1885
   },
   {
