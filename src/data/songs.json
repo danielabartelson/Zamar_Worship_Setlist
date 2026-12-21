@@ -168,6 +168,9 @@
     "tempo": "fast",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "All [D]things, [G]work [A]out for [Bm]good [G-A]"
       },
       {
@@ -183,22 +186,25 @@
         "text": ""
       },
       {
-        "text": "[A]No mountain that can't be [D]moved"
+        "text": "Chorus"
       },
       {
-        "text": "[A]No devil that can't be [D]beaten"
+        "text": "No [A]mountain that can't be [D]moved"
       },
       {
-        "text": "[Bm]No loss that can't be turned into a [G]victory [A]"
+        "text": "No [A]devil that can't be [D]beaten"
       },
       {
-        "text": "[A]No sick that can't be [D]healed"
+        "text": "No [Bm]loss that can't be [G]turned into a [A]victory"
       },
       {
-        "text": "[A]No heart that can't be [D]opened"
+        "text": "No [A]sick that can't be [D]healed"
       },
       {
-        "text": "[Bm]No sin that can't be washed away by [G]Jesus [A]"
+        "text": "No [A]heart that can't be [D]opened"
+      },
+      {
+        "text": "No [Bm]sin that can't be [G]washed away by [A]Jesus"
       }
     ],
     "yearAdded": "1990s",
