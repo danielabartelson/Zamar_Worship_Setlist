@@ -217,61 +217,73 @@
     "tempo": "slow",
     "lines": [
       {
-        "text": "[F]Amazing grace how [F7]sweet the [Bb]sound [F]"
+        "text": "Verse"
       },
       {
-        "text": "that saved a [Dm]wretch like [G]me. [C7]"
+        "text": "[F]Amazing [F7]grace how [Bb]sweet the [F]sound"
       },
       {
-        "text": "[F]I once was [F7]lost but [Bb]now I'm [F]found"
+        "text": "that [Dm]saved a [G]wretch like [C7]me."
       },
       {
-        "text": "'Twas blind but [Dm]now I [C7]see. [F]"
+        "text": "I [F]once was [F7]lost but [Bb]now I'm [F]found"
+      },
+      {
+        "text": "'Twas [Dm]blind but [C]now I [F]see."
       },
       {
         "text": ""
+      },
+      {
+        "text": "Verse"
       },
       {
         "text": "'Twas [F]grace that [F7]taught my [Bb]heart to [F]fear"
       },
       {
-        "text": "and grace my [Dm]fears re[G7]lieved. [C7]"
+        "text": "and [Dm]grace my [G7]fears re[G7]lieved."
       },
       {
-        "text": "[F]How precious did that [F7]grace [Bb]appear [F]"
+        "text": "How [F]precious [F7]did that [Bb]grace [F]appear"
       },
       {
-        "text": "the hour I [Dm]first be[C7]lieved. [F]"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[F]Through many [F7]dangers, [Bb]toils and [F]snares"
-      },
-      {
-        "text": "I have already [Dm]come [G] [C7]"
-      },
-      {
-        "text": "[F]'Tis grace that [F7]brought me [Bb]safe thus [F]far"
-      },
-      {
-        "text": "and grace will [Dm]lead me [C7]home. [F]"
+        "text": "the [Dm]hour I [C7]first be[F]lieved."
       },
       {
         "text": ""
       },
       {
-        "text": "[F]When we've [F7]been there [Bb]ten thousand [F]years"
+        "text": "Verse"
       },
       {
-        "text": "bright shining as the [Dm]sun, [G] [C7]"
+        "text": "Through [F]many [F7]dangers, [Bb]toils and [F]snares"
       },
       {
-        "text": "[F]we've no less [F7]days to [Bb]sing God's [F]praise"
+        "text": "I [Dm]have [G]already [C7]come"
       },
       {
-        "text": "than when we [Dm]first be[C7]gun. [F]"
+        "text": "'Tis [F]grace that [F7]brought me [Bb]safe thus [F]far"
+      },
+      {
+        "text": "and [Dm]grace will [C7]lead me [F]home."
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "Verse"
+      },
+      {
+        "text": "When [F]we've been [F7]there ten [Bb]thousand [F]years"
+      },
+      {
+        "text": "bright [Dm]shining [G]as the [C7]sun, "
+      },
+      {
+        "text": "we've [F]no less [F7]days to [Bb]sing God's [F]praise"
+      },
+      {
+        "text": "than [Dm]when we [C7]first be[F]gun."
       }
     ],
     "yearAdded": "pre-1990",
