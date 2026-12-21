@@ -636,30 +636,37 @@
     "tempo": "slow",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "[F]Awesome is the sight of Your [Bb]holiness,"
       },
       {
-        "text": "[F]Majestic is Your purity. Your [Bb]righteousness [F]"
+        "text": "[F]Majestic is Your [Bb]purity. Your [F]righteousness"
       },
       {
-        "text": "[Bb]Shines brighter than the sun on [C]me..."
+        "text": "Shines [Bb]brighter than the sun on [C]me"
       },
       {
         "text": ""
       },
       {
-        "text": "[F]Holy, holy, holy is the [Bb]Lord our God."
+        "text": "Chorus"
       },
       {
-        "text": "[F]Glory, glory, glory to His [Bb]matchless Name."
+        "text": "[F]Holy, holy, holy is the Lord our [Bb]God"
       },
       {
-        "text": "[F]Worthy, worthy, worthy is the [Bb]Lamb that was"
+        "text": "[F]Glory, glory, glory to His matchless [Bb]Name"
       },
       {
-        "text": "[Gm]slain, that was [C7]slain, that was [F]slain."
+        "text": "[F]Worthy, worthy, worthy [Bb]is the Lamb that was"
+      },
+      {
+        "text": "[Gm]slain, that was [C7]slain, that was [F]slain"
       }
     ],
+    "yearAdded": "1990s",
     "yearWritten": 1990
   },
   {
