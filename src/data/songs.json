@@ -569,52 +569,61 @@
     "tempo": "fast",
     "lines": [
       {
+        "text": "Verse"
+      },
+      {
         "text": "[Dm]Awake O Israel, out of thy [Gm]slumber,"
       },
       {
-        "text": "[Dm]And the truth shall make you [A7]free."
+        "text": "And the [Dm]truth shall make you [A7]free"
       },
       {
-        "text": "[Dm]For out of Zion, comes your [Gm]Deliverer,"
+        "text": "For [Dm]out of Zion, comes your [Gm]Deliverer,"
       },
       {
-        "text": "[Dm]In the Year of [A7]Jubilee. [Dm]"
-      },
-      {
-        "text": ""
-      },
-      {
-        "text": "[Dm]O hallelujah, [Gm]O hallelujah, [Dm]hallelujah; [A7]Praise the Lord."
-      },
-      {
-        "text": "[Dm]O hallelujah, [Gm]O hallelujah, [Dm]hallelujah; [A7]Praise the Lord. [Dm]"
+        "text": "[Dm]In the [A7]Year of [Dm]Jubilee"
       },
       {
         "text": ""
       },
       {
-        "text": "[Dm]Out of the furnace of much affliction, I have"
+        "text": "Chorus"
       },
       {
-        "text": "[Gm]chosen thee behold: and for your [Dm]iron, I'll [A7]"
+        "text": "O [Dm]hallelujah, O [Gm]hallelujah, [Dm]hallelujah; Praise the [Am7]Lord."
       },
       {
-        "text": "[Gm]give you silver, for your brass, I'll give you [Dm]gold. [A7][Dm]"
+        "text": "O [Dm]hallelujah, O [Gm]hallelujah, [Dm]hallelujah; [A7]Praise the [Dm]Lord"
       },
       {
         "text": ""
       },
       {
-        "text": "[Dm]Thou art my chosen, for I have graven thee"
+        "text": "Verse"
       },
       {
-        "text": "[Gm]In the [Dm]palm of My [A7]hand"
+        "text": "[Dm]Out of the furnace of much affliction, [Gm]I have"
       },
       {
-        "text": "[Dm]And I will gather, all those who'll [Gm]gather"
+        "text": "[Dm]chosen thee [A7]behold: and for your [Dm]iron, I'll"
       },
       {
-        "text": "[Dm]And return them to their [A7]land. [Dm]"
+        "text": "[Gm]give you silver, for your [Dm]brass, I'll [A7]give you [Dm]gold"
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "[Dm]Thou art my chosen, for I have graven [Gm]thee"
+      },
+      {
+        "text": "In the [Dm]palm of My [A7]hand"
+      },
+      {
+        "text": "And I [Dm]will gather, all those [Gm]who'll gather"
+      },
+      {
+        "text": "And [Dm]return them [A7]to their [Dm]land"
       }
     ],
     "yearWritten": 1984
