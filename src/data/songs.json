@@ -522,39 +522,40 @@
     "tempo": "slow",
     "lines": [
       {
-        "text": "[F]Ask of Me and I will give the nations"
+        "text": "[F]Ask of Me and I will give the [Am]nations"
       },
       {
-        "text": "[Gm]as an inheritance for you, [C]as an inheritance for [Gm]you [C]"
+        "text": "as an [Gm]inheritance for [C]you, as an [Gm]inheritance for [C]you "
       },
       {
-        "text": "My children."
+        "text": "My children"
       },
       {
-        "text": "[F]Ask of Me, and I will give the nations"
+        "text": "[F]Ask of Me, and I will give the [Am]nations"
       },
       {
-        "text": "[Gm]As an inheritance for you, [C]ask of [F]Me."
+        "text": "As an [Gm]inheritance for [C]you, ask of [F]Me"
       },
       {
         "text": ""
       },
       {
-        "text": "[F]Here am I, send me to the nations"
+        "text": "[F]Here am I, send me to the [Am]nations"
       },
       {
-        "text": "[Gm]as an ambassador for You, [C]as an ambassador for [Gm]You [C]"
+        "text": "as an [Gm]ambassador for [C]You, as an [Gm]ambassador for [C]You"
       },
       {
-        "text": "My Father."
+        "text": "My Father"
       },
       {
-        "text": "[F]Here am I, send me to the nations"
+        "text": "[F]Here am I, send me to the [Am]nations"
       },
       {
-        "text": "[Gm]As an ambassador for You, [C]here am [F]I."
+        "text": "As an [Gm]ambassador for [C]You, here am [F]I"
       }
     ],
+    "yearAdded": "pre-1990",
     "yearWritten": 1986
   },
   {
