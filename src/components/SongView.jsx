@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import ChordLine from "./ChordLine";
-import { keyLabel, songUsesFlats } from "../lib/transpose";
+import { songUsesFlats } from "../lib/transpose";
 import "./SongView.css";
 
 // Lyrics/chords try to fill the screen at a large, comfortable size, and
@@ -62,10 +62,10 @@ function useFitToContainer(deps) {
 
 // Swiping between songs is handled by the pager in SetlistViewer (native
 // scroll-snap), so this component only needs to report taps.
-export default function SongView({ song, revealed, onTapBody, animate, showChords = true, shift = 0, onShift }) {
-  // "shift" is how far this device has moved the song from its default key;
-  // the song's own default (set on Edit Song) is added on top.
-  const total = ((song && song.defaultShift) || 0) + shift;
+export default function SongView({ song, revealed, onTapBody, animate, showChords = true }) {
+  // The key only changes on the song's Edit page (Default key), so it can't be
+  // bumped by accident while playing. Here we just show that saved key.
+  const total = (song && song.defaultShift) || 0;
   const { outerRef, innerRef } = useFitToContainer([song && song.id, showChords, total]);
   if (!song) return null;
 
@@ -79,31 +79,6 @@ export default function SongView({ song, revealed, onTapBody, animate, showChord
       >
         <div className={"song-view-header" + (animate ? " song-view-header-anim" : "")}>
           <div className="song-view-title">{song.title}</div>
-          {showChords && onShift && (
-            <div className="key-ctl" onClick={(e) => e.stopPropagation()}>
-              <button
-                className="key-reset"
-                aria-label="Back to the default key"
-                disabled={!shift}
-                onClick={() => onShift(0)}
-              >
-                <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 12a9 9 0 1 0 3-6.7" />
-                  <path d="M3 4v5h5" />
-                  <text x="12" y="16" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" stroke="none" fontFamily="inherit">D</text>
-                </svg>
-              </button>
-              <button className="key-step" aria-label="Down a half step" onClick={() => onShift(shift - 1)}>
-                −
-              </button>
-              <span className={"key-name" + (total !== (song.defaultShift || 0) ? " key-name-moved" : "")}>
-                {keyLabel(song, total)}
-              </span>
-              <button className="key-step" aria-label="Up a half step" onClick={() => onShift(shift + 1)}>
-                +
-              </button>
-            </div>
-          )}
         </div>
         <div className="song-body">
           {song.lines.map((line, i) => (

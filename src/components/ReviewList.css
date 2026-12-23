@@ -46,3 +46,39 @@
 .review-sync-msg { margin: 0; font-size: 0.8rem; line-height: 1.35; }
 .review-sync-ok { color: #2f5a34; }
 .review-sync-error { color: #8a4a1f; }
+
+/* A-Z jump strip: stays on screen at the right while the list scrolls */
+.review-list-wrap { display: flex; align-items: flex-start; gap: 2px; }
+.review-list-wrap .review-list { flex: 1; min-width: 0; }
+.review-letter {
+  padding: 10px 2px 2px;
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--color-taupe);
+  scroll-margin-top: 6px;
+}
+.review-az {
+  flex: none;
+  position: sticky;
+  top: 8px;
+  height: min(66vh, 520px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.review-az span {
+  flex: 0 1 22px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-size: 0.64rem;
+  color: var(--color-gold);
+  line-height: 1;
+  padding: 0 3px;
+  cursor: pointer;
+}

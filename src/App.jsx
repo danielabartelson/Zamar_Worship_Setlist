@@ -25,7 +25,6 @@ import {
   getCurrentSource,
   setCurrentSource,
 } from "./lib/draft";
-import { keepShiftsFor, clearShifts } from "./lib/transposeStore";
 import "./theme.css";
 import "./App.css";
 
@@ -121,7 +120,6 @@ export default function App() {
   }
 
   function handleClearDraft() {
-    clearShifts();
     const fresh = emptyDraft();
     saveDraft(fresh);
     setDraft(fresh);
@@ -139,7 +137,6 @@ export default function App() {
   function handleGenerate() {
     const setlist = draftToSetlist(draft);
     addPickerName(draft.pickedBy);
-    keepShiftsFor(setlist.songIds || []);
     const ts = recordSetlistUsage(setlist, draft.historyTs);
     updateDraft({ historyTs: ts });
     setView({ mode: "view" });

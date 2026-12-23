@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import SongView from "./SongView";
-import { loadShifts, saveShifts } from "../lib/transposeStore";
 import { buildSetlistUrl } from "../lib/setlistCode";
 import "./SetlistViewer.css";
 
@@ -24,18 +23,6 @@ export default function SetlistViewer({ setlist, songsById, onEdit, onBuild }) {
   const slots = (setlist.slots || []).filter((s) => s.songId && songsById[s.songId]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [shifts, setShifts] = useState(loadShifts);
-  const setShift = (songId, n) => {
-    // keep within one octave either way: 12 half steps is the same key again
-    const v = ((((n % 12) + 12) % 12) + 6) % 12 - 6;
-    setShifts((prev) => {
-      const next = { ...prev };
-      if (v === 0) delete next[songId];
-      else next[songId] = v;
-      saveShifts(next);
-      return next;
-    });
-  };
   // Singers can switch the chords off and just read the lyrics. The choice
   // is remembered on this device.
   const [showChords, setShowChords] = useState(() => {
@@ -182,8 +169,6 @@ export default function SetlistViewer({ setlist, songsById, onEdit, onBuild }) {
                 revealed={revealed}
                 animate
                 showChords={showChords}
-                shift={shifts[slot.songId] || 0}
-                onShift={(n) => setShift(slot.songId, n)}
                 onTapBody={() => setRevealed((r) => !r)}
               />
             </div>

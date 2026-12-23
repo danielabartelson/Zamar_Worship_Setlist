@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Ring from "./Ring";
 import PublishSetup from "./PublishSetup";
 import {
@@ -10,6 +10,8 @@ import {
 } from "../lib/reviewed";
 import { getSyncSettings, saveSyncSettings, syncReviewedToGitHub } from "../lib/syncSongs";
 import "./ReviewList.css";
+
+const AZ_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 const FILTERS = [
   { id: "todo", label: "To check" },
@@ -43,6 +45,17 @@ export default function ReviewList({ songs, onEditSong }) {
     const q = query.trim().toLowerCase();
     return !q || s.title.toLowerCase().includes(q);
   });
+
+  const lettersPresent = useMemo(() => {
+    const set = new Set();
+    shown.forEach((s) => s.title[0] && set.add(s.title[0].toUpperCase()));
+    return set;
+  }, [shown]);
+
+  function jumpToLetter(letter) {
+    const el = document.getElementById("review-letter-" + letter);
+    if (el) el.scrollIntoView({ block: "start" });
+  }
 
   function toggle(id) {
     setReviewedIds(setReviewed(id, !done.has(id)));
@@ -118,35 +131,61 @@ export default function ReviewList({ songs, onEditSong }) {
         ))}
       </div>
 
-      <ul className="review-list">
-        {shown.length === 0 && (
-          <li className="review-empty">
-            {filter === "todo" && !query ? "Everything has been reviewed. Nice work!" : "No songs to show."}
-          </li>
+      <div className="review-list-wrap">
+        <ul className="review-list">
+          {shown.length === 0 && (
+            <li className="review-empty">
+              {filter === "todo" && !query ? "Everything has been reviewed. Nice work!" : "No songs to show."}
+            </li>
+          )}
+          {shown.map((s, i) => {
+            const letter = (s.title[0] || "").toUpperCase();
+            const showLetter = i === 0 || letter !== (shown[i - 1].title[0] || "").toUpperCase();
+            return (
+              <Fragment key={s.id}>
+                {showLetter && (
+                  <li className="review-letter" id={"review-letter-" + letter}>
+                    {letter}
+                  </li>
+                )}
+                <li className="review-row">
+                  <button
+                    className={"review-check" + (done.has(s.id) ? " review-check-on" : "")}
+                    aria-label={(done.has(s.id) ? "Mark as not reviewed: " : "Mark as reviewed: ") + s.title}
+                    aria-pressed={done.has(s.id)}
+                    onClick={() => toggle(s.id)}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                  </button>
+                  <span className={"review-title" + (done.has(s.id) ? " review-title-done" : "")} onClick={() => toggle(s.id)}>
+                    {s.title}
+                  </span>
+                  {onEditSong && (
+                    <button className="link-btn review-edit" onClick={() => onEditSong(s.id)}>
+                      Edit
+                    </button>
+                  )}
+                </li>
+              </Fragment>
+            );
+          })}
+        </ul>
+        {shown.length > 0 && (
+          <div className="review-az" aria-label="Jump to a letter">
+            {AZ_LETTERS.map((l) => (
+              <span
+                key={l}
+                className={lettersPresent.has(l) ? "" : "az-letter-dim"}
+                onClick={() => lettersPresent.has(l) && jumpToLetter(l)}
+              >
+                {l}
+              </span>
+            ))}
+          </div>
         )}
-        {shown.map((s) => (
-          <li key={s.id} className="review-row">
-            <button
-              className={"review-check" + (done.has(s.id) ? " review-check-on" : "")}
-              aria-label={(done.has(s.id) ? "Mark as not reviewed: " : "Mark as reviewed: ") + s.title}
-              aria-pressed={done.has(s.id)}
-              onClick={() => toggle(s.id)}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-            </button>
-            <span className={"review-title" + (done.has(s.id) ? " review-title-done" : "")} onClick={() => toggle(s.id)}>
-              {s.title}
-            </span>
-            {onEditSong && (
-              <button className="link-btn review-edit" onClick={() => onEditSong(s.id)}>
-                Edit
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
+      </div>
     </div>
   );
 }

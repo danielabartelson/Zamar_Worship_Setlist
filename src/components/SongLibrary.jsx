@@ -68,8 +68,11 @@ export default function SongLibrary({ songs, onChange, onAddSong, onEditSong, on
 
   function jumpToLetter(letter) {
     const el = document.getElementById("library-letter-" + letter);
-    if (el && scrollRef.current) {
-      scrollRef.current.scrollTop = el.offsetTop - scrollRef.current.offsetTop;
+    const box = scrollRef.current;
+    if (el && box) {
+      // Measure on screen (offsetTop is unreliable inside animated rows).
+      const delta = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      box.scrollTop += delta;
     }
   }
 
